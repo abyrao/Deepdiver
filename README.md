@@ -2,6 +2,8 @@
 
 [![tests](https://github.com/abyrao/Deepdiver/actions/workflows/test.yml/badge.svg)](https://github.com/abyrao/Deepdiver/actions/workflows/test.yml)
 
+**▶ Try the working prototype: [deepdiver.ai.studio](https://deepdiver.ai.studio/)**
+
 **Created by Aby Rao.** DeepDiver is a read-only incident-response workspace. You type in a host or identity and get one card that answers four questions: what it is, what it supports, whether the patch evidence holds up, and who to call before you touch it.
 
 It was built for the first days after Microsoft's December 2026 IIS and ASP.NET advisories. During that window, responders had to decide which internet-facing IIS servers to pull, patch or leave alone, often before they could trust their inventory.
@@ -48,7 +50,7 @@ More detail: [Benefits and value](docs/benefits-and-value.md).
 
 ## Try it in two minutes
 
-1. Download or clone this repo and open `dist/index.html` in a modern browser. You can also serve `dist/` with any static file server.
+1. Open the live prototype at [deepdiver.ai.studio](https://deepdiver.ai.studio/). To run it locally instead, download or clone this repo and open `dist/index.html` in a modern browser. You can also serve `dist/` with any static file server.
 2. The card opens on **iis-pay-03**: one restart pending, one update missing, and suspicious activity under triage.
 3. Open the **Patch evidence** tab to see why each status was given, with links to Microsoft's guidance.
 4. Search **sql-pay-01** for an internal database with estimated retained storage.
