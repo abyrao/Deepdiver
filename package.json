@@ -1,0 +1,13 @@
+{
+  "name": "deepdiver",
+  "version": "5.0.0",
+  "description": "Read-only incident-response workspace for IIS patch evidence and business impact. Demo data only.",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "author": "Aby Rao"
+}

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A private, read-only workspace for incident impact and patch evidence.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>DeepDiver</title>
+<link rel="stylesheet" href="styles.css">
+<script src="business-context.js" defer></script>
+<script src="patch-check.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to workspace</a>
+<header class="top"><div class="shell top-inner">
+  <a class="brand" href="./" aria-label="DeepDiver home"><span class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 6.5h17M6 9.5l6 6 6-6m-9 6 3 3 3-3"/></svg></span> DeepDiver</a>
+  <div class="top-actions"><button id="nav-log" class="ghost" type="button" aria-controls="log-view" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13h4l2.5-6 4 11 2.5-5h5"/></svg>Activity</button></div>
+</div></header>
+<main class="shell" id="main">
+  <div class="intro"><div><span class="kicker">INCIDENT RESPONSE</span><h1>DeepDiver</h1></div><span id="mode" class="mode">Demo data</span></div>
+  <section id="log-view" class="panel utility" aria-labelledby="history-title" hidden>
+    <div class="section-head"><div><h2 id="history-title">Lookup activity</h2><p>This tab only. Imported hosts and search text aren’t logged.</p></div><button id="clear-log" class="ghost" type="button">Clear</button></div>
+    <div id="log-content"></div>
+  </section>
+  <section id="workspace" aria-label="Lookup workspace">
+    <form id="search-form" class="search" role="search">
+      <label class="sr" for="query">Find a host or identity</label>
+      <div class="input-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4.5 4.5"/></svg><input id="query" type="search" placeholder="Find a host or identity" autocomplete="off" spellcheck="false" maxlength="100"></div>
+      <button class="primary" type="submit">Look up</button>
+    </form>
+    <div id="dataset" hidden></div>
+    <div class="sample-picker" id="example-picker"><label for="examples" class="sr">Try a demo record</label><select id="examples"></select><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></div>
+    <div id="result"></div>
+  </section>
+  <section id="import-view" class="panel bottom-import" aria-labelledby="import-title">
+    <div class="import-head">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m-5 5 5-5 5 5M4 16v4h16v-4"/></svg>
+      <div><h2 id="import-title">Import a patch export</h2><p>Sanitized CSV · processed in this tab</p></div>
+    </div>
+    <div class="import-actions">
+      <label class="outline file-btn">Choose CSV<input type="file" id="csv" accept=".csv,text/csv" aria-label="Choose CSV"></label>
+      <button id="sample-csv" class="ghost" type="button">Try sample export</button>
+      <button id="download-csv" class="ghost" type="button">Download template</button>
+    </div>
+    <p id="import-error" class="error" role="alert" hidden></p>
+  </section>
+  <footer><span>Read-only prototype</span><span>Patch evidence ≠ incident clearance</span></footer>
+</main>
+<div id="toast" class="toast" role="status" hidden></div>
+<div class="sr" id="spoken" role="status"></div>
+</body>
+</html>
